@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Forex Trading Journal - Complete Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Forex Trading Journal</h1>
+            <p>Track | Analyze | Improve</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('entry')">✍️ New Trade</button>
+            <button class="tab-btn" onclick="switchTab('history')">📔 Journal</button>
+            <button class="tab-btn" onclick="switchTab('analysis')">📈 Analysis Report</button>
+        </div>
+
+        <!-- Tab 1: Entry Form -->
+        <div id="entryTab" class="tab-content active">
+            <div class="card form-card">
+                <h2>✍️ New Trade Entry</h2>
+                <form id="tradeForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>📅 Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="input-group">
+                            <label>⏰ Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>💰 Currency Pair</label>
+                            <select id="pair" required>
+                                <option value="EUR/USD">EUR/USD</option>
+                                <option value="GBP/USD">GBP/USD</option>
+                                <option value="USD/JPY">USD/JPY</option>
+                                <option value="USD/CAD">USD/CAD</option>
+                                <option value="AUD/USD">AUD/USD</option>
+                                <option value="XAU/USD">XAU/USD (Gold)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>📈 Trade Type</label>
+                            <select id="tradeType" required>
+                                <option value="Buy">Long (Buy)</option>
+                                <option value="Sell">Short (Sell)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>🎯 Entry Price</label>
+                            <input type="number" step="0.00001" id="entryPrice" placeholder="1.23456" required>
+                        </div>
+                        <div class="input-group">
+                            <label>🏁 Exit Price</label>
+                            <input type="number" step="0.00001" id="exitPrice" placeholder="1.23456" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>🛑 Stop Loss</label>
+                            <input type="number" step="0.00001" id="stopLoss" placeholder="1.23000">
+                        </div>
+                        <div class="input-group">
+                            <label>🎯 Take Profit</label>
+                            <input type="number" step="0.00001" id="takeProfit" placeholder="1.24000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>📊 Lot Size</label>
+                            <input type="number" step="0.01" id="lotSize" value="0.01" required>
+                        </div>
+                        <div class="input-group">
+                            <label>💰 Account Balance ($)</label>
+                            <input type="number" step="100" id="accountBalance" placeholder="1000">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>🎯 Setup / Strategy</label>
+                        <input type="text" id="setup" placeholder="Breakout / Pullback / Trendline / S&D" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>🧠 Emotion / Mindset</label>
+                            <select id="emotion">
+                                <option value="Calm">😌 Calm & Patient</option>
+                                <option value="Confident">😎 Confident</option>
+                                <option value="Anxious">😰 Anxious</option>
+                                <option value="Greedy">🤑 Greedy</option>
+                                <option value="Revenge">😤 Revenge Trading</option>
+                                <option value="Fearful">😨 Fearful</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>⏱️ Trading Session</label>
+                            <select id="session">
+                                <option value="Asian">Asian (Tokyo)</option>
+                                <option value="London">London</option>
+                                <option value="New York">New York</option>
+                                <option value="Overlap">Overlap Session</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>📋 Notes</label>
+                        <textarea id="notes" rows="2" placeholder="What went right/wrong? News? Slippage?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">➕ Add Trade Entry</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab 2: Journal History -->
+        <div id="historyTab" class="tab-content">
+            <div class="card entries-card">
+                <div class="entries-header">
+                    <h2>📔 Journal History</h2>
+                    <button id="clearAllBtn" class="btn-danger">🗑️ Clear All</button>
+                </div>
+                <div id="entriesList" class="entries-list">
+                    <div class="empty-state">✨ No trades yet. Add your first trade above!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Analysis Report (PDF Ready) -->
+        <div id="analysisTab" class="tab-content">
+            <div class="card analysis-card" id="analysisReport">
+                <div class="report-header">
+                    <h2>📈 Trading Performance Analysis Report</h2>
+                    <div class="report-actions">
+                        <button onclick="exportAsPDF()" class="btn-pdf">📄 Export as PDF</button>
+                        <button onclick="printReport()" class="btn-print">🖨️ Print Report</button>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="analysis-section">
+                    <h3>📊 Overall Performance Summary</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Total Trades</div>
+                            <div class="stat-value large" id="analysisTotalTrades">0</div>
+                        </div>
+                        <div class="stat-box win-bg">
+                            <div class="stat-label">Win Rate</div>
+                            <div class="stat-value large" id="analysisWinRate">0%</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Net Profit (Pips)</div>
+                            <div class="stat-value" id="analysisNetProfit">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Total Lots Traded</div>
+                            <div class="stat-value" id="analysisTotalLots">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="analysis-section">
+                    <h3>🎯 Key Performance Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-name">Average Pips/Trade</span>
+                            <span class="metric-value" id="avgPipsPerTrade">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Average Risk:Reward</span>
+                            <span class="metric-value" id="analysisAvgRR">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Profit Factor</span>
+                            <span class="metric-value" id="profitFactor">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Expectancy (Pips)</span>
+                            <span class="metric-value" id="expectancy">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Largest Win</span>
+                            <span class="metric-value positive" id="largestWin">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Largest Loss</span>
+                            <span class="metric-value negative" id="largestLoss">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Max Consecutive Wins</span>
+                            <span class="metric-value" id="maxConsecutiveWins">0</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-name">Max Consecutive Losses</span>
+                            <span class="metric-value" id="maxConsecutiveLosses">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy Analysis -->
+                <div class="analysis-section">
+                    <h3>🎨 Strategy Performance</h3>
+                    <div id="strategyBreakdown" class="breakdown-table"></div>
+                </div>
+
+                <!-- Pair Performance -->
+                <div class="analysis-section">
+                    <h3>💱 Currency Pair Performance</h3>
+                    <div id="pairBreakdown" class="breakdown-table"></div>
+                </div>
+
+                <!-- Emotion & Session Analysis -->
+                <div class="analysis-section">
+                    <h3>🧠 Psychology & Session Analysis</h3>
+                    <div class="two-columns">
+                        <div class="column">
+                            <h4>Emotion Impact</h4>
+                            <div id="emotionBreakdown"></div>
+                        </div>
+                        <div class="column">
+                            <h4>Session Performance</h4>
+                            <div id="sessionBreakdown"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Performance -->
+                <div class="analysis-section">
+                    <h3>📅 Monthly Performance Trend</h3>
+                    <div id="monthlyBreakdown" class="monthly-grid"></div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="analysis-section recommendations">
+                    <h3>💡 Trading Recommendations</h3>
+                    <div id="recommendations" class="recommendations-list"></div>
+                </div>
+
+                <div class="report-footer">
+                    <p>Generated on: <span id="reportDate"></span></p>
+                    <p>Forex Trading Journal - Professional Analysis Report</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
